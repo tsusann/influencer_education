@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\Admin\RegisterController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -15,4 +15,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
+});
+// 管理者新規登録
+Route::middleware('auth:admin')->group(function () {
+    Route::get('/admin/register', [RegisterController::class, 'showRegisterForm'])
+        ->name('admin.register');
+
+    Route::post('/admin/register', [RegisterController::class, 'register'])
+        ->name('admin.register.store');
 });

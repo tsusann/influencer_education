@@ -12,10 +12,17 @@ class Authenticate extends Middleware
      * @param  \Illuminate\Http\Request  $request
      * @return string|null
      */
-    protected function redirectTo($request)
-    {
-        if (! $request->expectsJson()) {
-            return route('login');
+   protected function redirectTo($request)
+{
+    if (! $request->expectsJson()) {
+
+        // 管理者ログイン画面へ転送
+        if ($request->is('admin/*')) {
+            return route('admin.login');
         }
+
+        // 一般ユーザーログイン画面へ転送
+        return route('login');
     }
+}
 }
